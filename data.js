@@ -1009,7 +1009,7 @@
       ],
       sources: ["anap", "hasHealth"]
     }
-,
+    ,
     {
       id: "gouvernante",
       name: "Gouvernante / Responsable hôtelier·ère",
@@ -1861,23 +1861,23 @@
   const PRICING_DATA = {
     tiers: {
       schools: [
-        { id: "school-decouverte", name: "Découverte École", price: "290 €", period: "/ an", priceId:"price_1UeF8cCn4c8lYjEA8b2gJwNi", students: "Jusqu'à 30 comptes", perStudent: "~10 € / utilisateur", features: ["Métiers de direction Premium", "Calculatrices RH Premium", "Sécurité Sociale Premium", "Flashcards PDF Premium"] },
-        { id: "school-partenaire", name: "Partenaire École", price: "590 €", period: "/ an", priceId:"price_1UeF8jCn4c8lYjEAcjfT2W8B", students: "Jusqu'à 100 comptes", perStudent: "~6 € / utilisateur", popular: true, features: ["Tous les contenus Premium", "Annuaire et fil d’actualité Premium", "Carte des interactions Premium", "Flashcards PDF Premium"] },
-        { id: "school-campus", name: "Campus Santé", price: "990 €", period: "/ an", priceId:"price_1UeF8qCn4c8lYjEApANanQe5", students: "Jusqu'à 300 comptes", perStudent: "~3 € / utilisateur", features: ["Tous les contenus Premium", "Accès annuaire et fil d’actualité", "Métiers, droit, RH et auditatilité", "Flashcards PDF Premium"] }
+        { id: "school-decouverte", name: "Découverte École", price: "290 €", period: "/ an", priceId: "price_1UeF8cCn4c8lYjEA8b2gJwNi", students: "Jusqu'à 30 comptes", perStudent: "~10 € / utilisateur", features: ["Métiers de direction Premium", "Calculatrices RH Premium", "Sécurité Sociale Premium", "Flashcards PDF Premium"] },
+        { id: "school-partenaire", name: "Partenaire École", price: "590 €", period: "/ an", priceId: "price_1UeF8jCn4c8lYjEAcjfT2W8B", students: "Jusqu'à 100 comptes", perStudent: "~6 € / utilisateur", popular: true, features: ["Tous les contenus Premium", "Annuaire et fil d’actualité Premium", "Carte des interactions Premium", "Flashcards PDF Premium"] },
+        { id: "school-campus", name: "Campus Santé", price: "990 €", period: "/ an", priceId: "price_1UeF8qCn4c8lYjEApANanQe5", students: "Jusqu'à 300 comptes", perStudent: "~3 € / utilisateur", features: ["Tous les contenus Premium", "Accès annuaire et fil d’actualité", "Métiers, droit, RH et auditatilité", "Flashcards PDF Premium"] }
       ],
       individuals: [
-        { id: "indiv-student", name: "Étudiant Individuel", badge: "Offre Étudiante", price: "19 €", period: "/ an", priceId:"price_1UeF6jCn4c8lYjEAbkhzKi0k", subtitle: "Accès Premium annuel étudiant", features: ["Métiers de direction Premium", "Sécurité Sociale et carte 3D", "Calculateurs RH, recrutement et droit santé", "Annuaire, timeline et flashcards PDF"] },
-        { id: "indiv-monthly", name: "Pass Mensuel Pro", price: "7,90 €", period: "/ mois", priceId:"price_1UeF7dCn4c8lYjEA651sADRZ", subtitle: "Accès Premium mensuel", features: ["Tous les contenus Premium", "Métiers, RH, audit, REX et politique santé", "Annuaire, timeline et carte 3D", "Flashcards PDF Premium"] },
-        { id: "indiv-annual", name: "Pass Annuel Pro", badge: "Le plus populaire", popular: true, price: "59 €", period: "/ an", priceId:"price_1UeF8MCn4c8lYjEAcTVuxqSh", subtitle: "Accès Premium annuel", features: ["Tous les contenus Premium", "Droit santé et Sécurité Sociale", "RH, recrutement et calculateurs", "Annuaire, timeline et flashcards PDF"] },
-        { id: "indiv-lifetime", name: "Licence Perpétuelle", price: "149 €", period: "une seule fois", priceId:"price_1UeF8UCn4c8lYjEAskxxen3z", subtitle: "Accès Premium permanent", features: ["Tous les contenus Premium actuels", "Annuaire, timeline et carte 3D", "RH, droit santé et Sécurité Sociale", "Flashcards PDF Premium"] }
+        { id: "indiv-student", name: "Étudiant Individuel", badge: "Offre Étudiante", price: "19 €", period: "/ an", priceId: "price_1UeF6jCn4c8lYjEAbkhzKi0k", subtitle: "Accès Premium annuel étudiant", features: ["Métiers de direction Premium", "Sécurité Sociale et carte 3D", "Calculateurs RH, recrutement et droit santé", "Annuaire, timeline et flashcards PDF"] },
+        { id: "indiv-monthly", name: "Pass Mensuel Pro", price: "7,90 €", period: "/ mois", priceId: "price_1UeF7dCn4c8lYjEA651sADRZ", subtitle: "Accès Premium mensuel", features: ["Tous les contenus Premium", "Métiers, RH, audit, REX et politique santé", "Annuaire, timeline et carte 3D", "Flashcards PDF Premium"] },
+        { id: "indiv-annual", name: "Pass Annuel Pro", badge: "Le plus populaire", popular: true, price: "59 €", period: "/ an", priceId: "price_1UeF8MCn4c8lYjEAcTVuxqSh", subtitle: "Accès Premium annuel", features: ["Tous les contenus Premium", "Droit santé et Sécurité Sociale", "RH, recrutement et calculateurs", "Annuaire, timeline et flashcards PDF"] },
+        { id: "indiv-lifetime", name: "Licence Perpétuelle", price: "149 €", period: "une seule fois", priceId: "price_1UeF8UCn4c8lYjEAskxxen3z", subtitle: "Accès Premium permanent", features: ["Tous les contenus Premium actuels", "Annuaire, timeline et carte 3D", "RH, droit santé et Sécurité Sociale", "Flashcards PDF Premium"] }
       ],
       etablissement: [
-        { id: "etab-dir-pack", name: "Pack Équipe Direction", price: "490 €", period: "/ an", priceId:"price_1UeF8yCn4c8lYjEA0k8WKXAI", subtitle: "5 accès Premium pour une équipe", features: ["Tous les contenus Premium", "5 comptes Premium", "Carte 3D, annuaire et timeline", "Flashcards PDF Premium"] }
+        { id: "etab-dir-pack", name: "Pack Équipe Direction", price: "490 €", period: "/ an", priceId: "price_1UeF8yCn4c8lYjEA0k8WKXAI", subtitle: "5 accès Premium pour une équipe", features: ["Tous les contenus Premium", "5 comptes Premium", "Carte 3D, annuaire et timeline", "Flashcards PDF Premium"] }
       ]
     }
   };
 
-  
+
   /* ==========================================================================
      MODULES COMPLÉMENTAIRES : RH, INSPECTION ARS, TRANSITION & GLOSSAIRE
      ========================================================================== */
@@ -2417,7 +2417,7 @@
     sources: ["publicServiceCode", "anap", "charteBientraitance"]
   };
 
-  
+
   /* --- 8. SÉCURITÉ ERP & COMMISSION DE SÉCURITÉ DANS LES ÉTABLISSEMENTS DE SANTÉ ET MÉDICO-SOCIAUX --- */
   const ERP_SECURITY_GUIDE = {
     overview: "Les établissements de santé et médico-sociaux sont des Établissements Recevant du Public (ERP) soumis à une réglementation incendie renforcée (Code de la construction et de l'habitation - CCH, arrêté du 25 juin 1980 modifié). En raison de la vulnérabilité et de la non-autonomie des personnes accueillies, le principe fondamental n'est pas l'évacuation verticale brutale, mais le transfert horizontal vers des zones refuges compartimentées protégées des fumées et du feu.",
@@ -2892,20 +2892,20 @@
     { id: "etablissements", label: "Établissements", icon: "building", group: "Panorama & Métiers" },
     { id: "metiers", label: "Métiers de direction", icon: "briefcase", group: "Panorama & Métiers" },
     { id: "metiers-support", label: "Métiers support", icon: "people", group: "Panorama & Métiers" },
-    { id: "changement-direction", label: "Changement de direction", icon: "rotate", group: "Panorama & Métiers", badge: "Nouveau" },
+    { id: "changement-direction", label: "Changement de direction", icon: "rotate", group: "Panorama & Métiers" },
 
     { id: "qualite", label: "Qualité & Événements (EI)", icon: "shield", group: "Qualité & Sécurité" },
     { id: "rex", label: "Retours d'expérience (REX)", icon: "lightbulb", group: "Qualité & Sécurité" },
     { id: "audit", label: "Audits qualité & méthodes", icon: "target", group: "Qualité & Sécurité" },
-    { id: "inspection-ars", label: "Inspection ARS", icon: "target", group: "Qualité & Sécurité", badge: "Nouveau" },
+    { id: "inspection-ars", label: "Inspection ARS", icon: "target", group: "Qualité & Sécurité" },
 
     { id: "logiciels", label: "Logiciels métiers", icon: "layers", group: "Pilotage & Gestion" },
     { id: "documents", label: "Documents de pilotage", icon: "file", group: "Pilotage & Gestion" },
     { id: "reunions", label: "Réunions & instances", icon: "calendar", group: "Pilotage & Gestion" },
-    { id: "rh", label: "Questions RH & Équipe", icon: "users", group: "Pilotage & Gestion", badge: "Enrichi" },
+    { id: "rh", label: "Questions RH & Équipe", icon: "users", group: "Pilotage & Gestion" },
     { id: "droit-sante", label: "Droit de la santé", icon: "shield", group: "Pilotage & Gestion" },
-    { id: "responsabilite-penale", label: "Responsabilité pénale", icon: "shield", group: "Pilotage & Gestion", badge: "Directeur" },
-    { id: "glossaire", label: "Glossaire des sigles", icon: "book", group: "Pilotage & Gestion", badge: "130 sigles" },
+    { id: "responsabilite-penale", label: "Responsabilité pénale", icon: "shield", group: "Pilotage & Gestion" },
+    { id: "glossaire", label: "Glossaire des sigles", icon: "book", group: "Pilotage & Gestion" },
 
     { id: "secu", label: "Sécurité Sociale & Liens", icon: "shield", group: "Stratégie" },
     { id: "politique", label: "Politique de santé & Lois", icon: "clipboard", group: "Stratégie" },
@@ -2917,7 +2917,7 @@
   ];
 
   // Expose the catalogue to app.js without ES modules so the app also opens from file://.
-  
+
   /* --- FIL D'ACTUALITÉS & ÉVÉNEMENTS ALUMNI (TIMELINE) --- */
   const TIMELINE_POSTS = [
     {

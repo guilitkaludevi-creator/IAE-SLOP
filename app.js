@@ -247,15 +247,8 @@ function tagColor(text = "") {
 function navMarkup() {
   const groups = [...new Set(NAV.map(item => item.group))];
   return groups.map(group => `<div class="nav-group"><div class="nav-heading">${esc(group)}</div>${NAV.filter(item => item.group === group).map(item => {
-    let badgeHtml = "";
-    if (item.badge) {
-      const bClass = item.badge === "Nouveau" ? "nav-badge-new" : (item.badge === "Enrichi" ? "nav-badge-updated" : "nav-badge-count");
-      badgeHtml = `<span class="nav-pill ${bClass}">${esc(item.badge)}</span>`;
-    } else if (item.id === "etablissements") {
-      badgeHtml = `<span class="nav-count">${ESTABLISHMENTS.length}</span>`;
-    }
-    const isNew = item.badge === "Nouveau" || item.badge === "118 sigles" || item.badge === "Enrichi";
-    return `<button class="nav-link${state.page === item.id ? " is-active" : ""}${isNew ? " is-highlighted" : ""}" data-nav="${item.id}"${state.page === item.id ? ' aria-current="page"' : ""}><span class="nav-icon">${icon(item.icon)}</span><span class="nav-text">${esc(item.label)}</span>${badgeHtml}</button>`;
+    const countHtml = item.id === "etablissements" ? `<span class="nav-count">${ESTABLISHMENTS.length}</span>` : "";
+    return `<button class="nav-link${state.page === item.id ? " is-active" : ""}" data-nav="${item.id}"${state.page === item.id ? ' aria-current="page"' : ""}><span class="nav-icon">${icon(item.icon)}</span><span class="nav-text">${esc(item.label)}</span>${countHtml}</button>`;
   }).join("")}</div>`).join("");
 }
 function syncNavigation() {
@@ -2737,12 +2730,21 @@ function renderQuality() {
 function renderRex() {
   const rex = REX_GUIDE;
   const isUnlocked = isPremiumUnlocked();
-  return `<section class="page" aria-labelledby="rex-title">
+  const whoRoles = [
+    { step: "1", role: "Animateur / Méthodologue neutre", text: rex.who.animateur },
+    { step: "2", role: "Professionnels de terrain en poste", text: rex.who.participantsDirects },
+    { step: "3", role: "Cadre de proximité du service", text: rex.who.cadreProximite },
+    { step: "4", role: "Experts techniques invités selon le sujet", text: rex.who.expertsPonctuels },
+    { step: "5", role: "Direction d'établissement", text: rex.who.direction }
+  ];
+
+  return `<section class="page rex-page" aria-labelledby="rex-title">
     ${sectionHead("MÉTHODOLOGIE QUALITÉ · SÉCURITÉ", "Le Retour d’Expérience (REX), <span class=\"text-gradient\">outil de progrès collectif.</span>", "Comprendre pourquoi et comment mener un REX : son intérêt managérial, ses prérequis éthiques, la méthode en 6 étapes, qui réunir autour de la table et comment éviter les pièges de la culpabilisation.", `<button class="button subtle" data-nav="qualite">${icon("shield",16)}Gestion des EI</button>`)}
-    
-    <div class="notice">${icon("info",18)}<span><strong>Définition clé.</strong> ${esc(rex.definition)}</span></div>
+
+    <div class="notice rex-definition-notice">${icon("info",18)}<div><strong>Définition clé.</strong> ${esc(rex.definition)}</div></div>
 
     ${renderAccessStatusBar()}
+
     <div class="section-block" data-page-theme="Intérêt du REX">
       <div class="section-title-row">
         <div>
@@ -2750,19 +2752,37 @@ function renderRex() {
           <p>Le REX dépasse le traitement à chaud pour sécuriser durablement l'organisation.</p>
         </div>
       </div>
-      <div class="focus-row">
-        ${rex.interest.slice(0, 3).map((item, idx) => `<article class="focus-card glass-panel">
-          <span class="eyebrow">INTÉRÊT 0${idx+1}</span>
-          <p style="margin-top:8px;font-weight:600;color:var(--text);font-size:13px">${esc(item)}</p>
-        </article>`).join("")}
-      </div>
-      <div class="focus-row" style="margin-top:14px">
-        ${rex.interest.slice(3).map((item, idx) => `<article class="focus-card glass-panel">
-          <span class="eyebrow">INTÉRÊT 0${idx+4}</span>
-          <p style="margin-top:8px;font-weight:600;color:var(--text);font-size:13px">${esc(item)}</p>
+      <div class="rex-benefits-grid">
+        ${rex.interest.map((item, idx) => `<article class="rex-benefit-card glass-panel apple-card">
+          <span class="eyebrow">INTÉRÊT 0${idx + 1}</span>
+          <p class="rex-card-text">${esc(item)}</p>
         </article>`).join("")}
       </div>
     </div>
+
+    ${Array.isArray(rex.preconditions) && rex.preconditions.length ? `
+    <div class="section-block" data-page-theme="Prérequis éthiques">
+      <div class="section-title-row">
+        <div>
+          <h2>Les prérequis éthiques indispensables</h2>
+          <p>Sans ce cadre de confiance, la parole se verrouille et l'analyse systémique devient impossible.</p>
+        </div>
+      </div>
+      <div class="rex-preconditions-grid">
+        ${rex.preconditions.map((cond, idx) => {
+          const splitIdx = cond.indexOf(":");
+          const label = splitIdx > 0 ? cond.slice(0, splitIdx).trim() : `Condition 0${idx + 1}`;
+          const desc = splitIdx > 0 ? cond.slice(splitIdx + 1).trim() : cond;
+          return `<article class="rex-precondition-card glass-panel">
+            <div class="rex-precondition-head">
+              <span class="icon-bubble mint">${icon("shield", 16)}</span>
+              <h3>${esc(label)}</h3>
+            </div>
+            <p class="rex-card-text">${esc(desc)}</p>
+          </article>`;
+        }).join("")}
+      </div>
+    </div>` : ""}
 
     ${isUnlocked ? `
     <div class="section-block" data-page-theme="La méthode">
@@ -2772,17 +2792,16 @@ function renderRex() {
           <p>Une démarche rigoureuse inspirée de la méthode ALARM et des recommandations HAS.</p>
         </div>
       </div>
-      <div class="result-grid">
-        ${rex.steps.map(s => `<article class="content-card">
-          <div class="card-top">
-            <div class="card-title-line">
-              <span class="icon-bubble">${icon("lightbulb",17)}</span>
-              <div>
-                <h3>${esc(s.title)}</h3>
-              </div>
+      <div class="rex-steps-grid">
+        ${rex.steps.map(s => `<article class="rex-step-card content-card glass-panel apple-card">
+          <div class="rex-card-head">
+            <span class="icon-bubble">${icon("lightbulb", 17)}</span>
+            <div>
+              <span class="eyebrow">ÉTAPE 0${s.step}</span>
+              <h3>${esc(s.title.replace(/^\d+\.\s*/, ""))}</h3>
             </div>
           </div>
-          <p class="card-copy" style="margin-top:6px">${esc(s.detail)}</p>
+          <p class="rex-card-text">${esc(s.detail)}</p>
         </article>`).join("")}
       </div>
     </div>
@@ -2794,21 +2813,30 @@ function renderRex() {
           <p>Le casting est déterminant pour la réussite et la légitimité de l'analyse.</p>
         </div>
       </div>
-      <div class="documents-layout">
-        <div class="glass-panel" style="padding:22px">
-          <h3 style="margin-bottom:14px">Composition type d'une séance REX</h3>
-          ${detailCell("1. Animateur / Méthodologue neutre", rex.who.animateur)}
-          ${detailCell("2. Professionnels de terrain en poste", rex.who.participantsDirects)}
-          ${detailCell("3. Cadre de proximité du service", rex.who.cadreProximite)}
-          ${detailCell("4. Experts techniques invités selon le sujet", rex.who.expertsPonctuels)}
-          ${detailCell("5. Direction d'établissement", rex.who.direction)}
+      <div class="rex-collab-layout">
+        <div class="glass-panel rex-who-panel">
+          <h3>Composition type d'une séance REX</h3>
+          <div class="rex-who-list">
+            ${whoRoles.map(item => `<div class="detail-cell rex-who-item">
+              <h4>${esc(item.step)}. ${esc(item.role)}</h4>
+              <p>${esc(item.text)}</p>
+            </div>`).join("")}
+          </div>
         </div>
-        <aside class="doc-toolbox glass-panel">
+        <aside class="glass-panel rex-pitfalls-panel">
           <span class="eyebrow">LES PIÈGES À ÉVITER</span>
-          <h3 style="margin-top:12px">Les 4 dérives courantes</h3>
-          <ul class="bullet-list" style="margin-top:12px">
-            ${rex.pitfalls.map(p => `<li>${esc(p)}</li>`).join("")}
-          </ul>
+          <h3>Les 4 dérives courantes</h3>
+          <div class="rex-pitfalls-list">
+            ${rex.pitfalls.map(p => {
+              const splitIdx = p.indexOf(":");
+              const title = splitIdx > 0 ? p.slice(0, splitIdx).trim() : "Vigilance";
+              const desc = splitIdx > 0 ? p.slice(splitIdx + 1).trim() : p;
+              return `<div class="rex-pitfall-item">
+                <strong>${esc(title)}</strong>
+                <p>${esc(desc)}</p>
+              </div>`;
+            }).join("")}
+          </div>
         </aside>
       </div>
     </div>
@@ -2820,25 +2848,33 @@ function renderRex() {
           <p>Adapter la durée et le cadre à la gravité de la situation.</p>
         </div>
       </div>
-      <div class="result-grid">
-        ${rex.formats.map(f => `<article class="content-card">
-          <div class="card-top">
-            <div class="card-title-line">
-              <span class="icon-bubble">${icon("calendar",17)}</span>
+      <div class="rex-formats-grid">
+        ${rex.formats.map(f => `<article class="rex-format-card content-card glass-panel apple-card">
+          <div class="rex-format-head">
+            <div class="rex-card-head">
+              <span class="icon-bubble sky">${icon("calendar", 17)}</span>
               <div>
                 <h3>${esc(f.name)}</h3>
-                <p>Durée conseillée : ${esc(f.duration)}</p>
+                <span class="tag gold">${esc(f.duration)}</span>
               </div>
             </div>
           </div>
-          <span class="tag gold">${esc(f.target)}</span>
-          <p class="card-copy" style="margin-top:8px"><strong>Animation :</strong> ${esc(f.animation)}</p>
+          <div class="rex-format-body">
+            <div class="rex-format-block">
+              <span class="meta-label">Indication & cible</span>
+              <p>${esc(f.target)}</p>
+            </div>
+            <div class="rex-format-block">
+              <span class="meta-label">Animation</span>
+              <p>${esc(f.animation)}</p>
+            </div>
+          </div>
         </article>`).join("")}
       </div>
     </div>
 
     ` : `<div data-page-theme="Méthode Premium">${paywallGate("Méthode ALARM & Protocole d'Animation REX (45% Campus)", "Accédez à la démarche complète en 6 étapes, aux 7 dimensions causales de la grille ALARM et à la composition type d'une séance sans culpabilisation.", `
-      <div class="section-block"><div class="result-grid">${rex.steps.slice(0,2).map(s => `<article class="content-card"><h3>${esc(s.title)}</h3><p>${esc(s.detail)}</p></article>`).join("")}</div></div>
+      <div class="section-block"><div class="rex-steps-grid">${rex.steps.slice(0,2).map(s => `<article class="rex-step-card content-card glass-panel"><div class="rex-card-head"><span class="icon-bubble">${icon("lightbulb", 17)}</span><div><span class="eyebrow">ÉTAPE 0${s.step}</span><h3>${esc(s.title.replace(/^\d+\.\s*/, ""))}</h3></div></div><p class="rex-card-text">${esc(s.detail)}</p></article>`).join("")}</div></div>
     `)}</div>`}
 
     ${sourceLinks(["rexHas","crex","rexEssms","hasHealth"])}
