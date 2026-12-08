@@ -344,7 +344,7 @@ function animateContent(elements, direction = 1) {
   contentAnimations.forEach(animation => animation.cancel());
   contentAnimations.clear();
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const delays = [0, 80, 145, 200, 245, 275];
+  const delays = [0, 35, 65, 90];
   elements.forEach(element => {
     if (element.matches(".timeline-post")) {
       if (typeof element.getAnimations !== "function") return;
@@ -367,8 +367,8 @@ function animateContent(elements, direction = 1) {
   visible.forEach((element, index) => {
     if (typeof element.animate !== "function") return;
     const animation = element.animate(
-      [{ opacity:.65, transform:`translateX(${direction * -14}px)` }, { opacity:1, transform:"none" }],
-      { duration:750, delay:delays[index], easing:"cubic-bezier(.18,.72,.23,1)", fill:"backwards" }
+      [{ opacity:0.5, transform:`translateX(${direction * -8}px)` }, { opacity:1, transform:"none" }],
+      { duration:210, delay:delays[index], easing:"cubic-bezier(0.23, 1, 0.32, 1)", fill:"backwards" }
     );
     contentAnimations.add(animation);
     animation.onfinish = animation.oncancel = () => contentAnimations.delete(animation);
@@ -3173,7 +3173,7 @@ function detailModal(kind, item) {
   const content = `<h2 class="dialog-title" id="dialog-title">${esc(title)}</h2><p class="dialog-lede">${esc(lede)}</p><div class="dialog-content-grid">${cells.map(cell => detailCell(cell[0],cell[1],cell[2])).join("")}</div>${sourceLinks(sourceIds)}<div class="separator"></div><div class="meta-row"><span class="tag mint">Repère pédagogique</span><span class="muted" style="font-size:9px">Vérifier le statut, l’autorisation et les délégations locales avant décision.</span></div>`;
   openDialog(kicker, content);
 }
-function openDialog(kicker, content, { fromHistory = false } = {}) {
+function openDialog(kicker, content, { fromHistory = false, immediate = false } = {}) {
   dialogAnimation?.cancel();
   dialog.style.opacity = "";
   dialog.style.transform = "";
@@ -3191,10 +3191,10 @@ function openDialog(kicker, content, { fromHistory = false } = {}) {
   dialogContent.innerHTML = content;
   hydrateIcons(dialog);
   if (!dialog.open) dialog.showModal();
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches || typeof dialog.animate !== "function") return;
+  if (immediate || matchMedia("(prefers-reduced-motion: reduce)").matches || typeof dialog.animate !== "function") return;
   dialogAnimation = dialog.animate(
-    [{ opacity:0, transform:"translate3d(0,12px,0) scale(.985)" }, { opacity:1, transform:"translate3d(0,0,0) scale(1)" }],
-    { duration:365, easing:"cubic-bezier(.18,.72,.23,1)" }
+    [{ opacity:0, transform:"translate3d(0,8px,0) scale(0.96)" }, { opacity:1, transform:"translate3d(0,0,0) scale(1)" }],
+    { duration:240, easing:"cubic-bezier(0.23, 1, 0.32, 1)" }
   );
   const opening = dialogAnimation;
   opening.onfinish = () => { if (dialogAnimation === opening) { opening.cancel(); dialogAnimation = null; } };
@@ -3209,8 +3209,8 @@ function closeDialog({ fromHistory = false } = {}) {
     return;
   }
   const closing = dialog.animate(
-    [{ opacity:1, transform:"translate3d(0,0,0) scale(1)" }, { opacity:0, transform:"translate3d(0,8px,0) scale(.99)" }],
-    { duration:277, easing:"cubic-bezier(.4,0,1,1)", fill:"forwards" }
+    [{ opacity:1, transform:"translate3d(0,0,0) scale(1)" }, { opacity:0, transform:"translate3d(0,6px,0) scale(0.97)" }],
+    { duration:180, easing:"cubic-bezier(0.23, 1, 0.32, 1)", fill:"forwards" }
   );
   dialogAnimation = closing;
   closing.onfinish = () => {
@@ -3283,8 +3283,8 @@ function bindDialogGestures() {
     // Projection de moment (Velocity handoff Apple)
     const projected = dy + velocityY * 160;
 
-    if (projected > 110 || dy > 140) {
-      dialogEl.style.transition = "transform .38s var(--ease-out), opacity .35s var(--ease-out)";
+    if ((dy > 20 && velocityY > 0.35) || projected > 110 || dy > 140) {
+      dialogEl.style.transition = "transform 240ms var(--ease-drawer), opacity 220ms var(--ease-out)";
       dialogEl.style.transform = "translate3d(0, 100%, 0)";
       dialogEl.style.opacity = "0";
       setTimeout(() => {
@@ -3292,24 +3292,24 @@ function bindDialogGestures() {
         dialogEl.style.transform = "";
         dialogEl.style.opacity = "";
         dialogEl.style.transition = "";
-      }, 360);
+      }, 240);
     } else {
-      // Rappel élastique fluide (Spring return) sans à-coups
-      dialogEl.style.transition = "transform .48s var(--ease-spring), opacity .42s var(--ease-out)";
+      // Rappel élastique fluide sans à-coups
+      dialogEl.style.transition = "transform 320ms var(--ease-drawer), opacity 240ms var(--ease-out)";
       dialogEl.style.transform = "translate3d(0, 0, 0)";
       dialogEl.style.opacity = "1";
       setTimeout(() => {
         dialogEl.style.transform = "";
         dialogEl.style.opacity = "";
         dialogEl.style.transition = "";
-      }, 480);
+      }, 320);
     }
   };
 
   grabber.addEventListener("pointerup", onDragEnd);
   grabber.addEventListener("pointercancel", onDragEnd);
 }
-function openSearch() {
+function openSearch({ immediate = false } = {}) {
   state.cmdFilter = "all";
   const html = `<div class="cmd-palette">
     <div class="cmd-header">
@@ -3337,7 +3337,7 @@ function openSearch() {
       <div class="cmd-footer-brand">Mosaïque Santé · Executive Command</div>
     </div>
   </div>`;
-  openDialog("RECHERCHE EXECUTIVE", html);
+  openDialog("RECHERCHE EXECUTIVE", html, { immediate });
   setTimeout(() => {
     $("#global-search")?.focus();
     globalSearchResults("");
@@ -4479,7 +4479,7 @@ function closeMenu() {
     backdrop.style.pointerEvents = "none";
     if (matchMedia("(prefers-reduced-motion: reduce)").matches || typeof backdrop.animate !== "function") backdrop.remove();
     else {
-      const exit = backdrop.animate([{ opacity:1 }, { opacity:0 }], { duration:245, easing:"ease-in", fill:"forwards" });
+      const exit = backdrop.animate([{ opacity:1 }, { opacity:0 }], { duration:200, easing:"cubic-bezier(0.23, 1, 0.32, 1)", fill:"forwards" });
       exit.onfinish = () => backdrop.remove();
     }
   }
@@ -4497,7 +4497,7 @@ function toggleMenu() {
   sidebar.setAttribute("aria-modal", "true");
   $(".menu-toggle")?.setAttribute("aria-expanded","true");
   const backdrop = document.createElement("button"); backdrop.className="sidebar-backdrop"; backdrop.type="button"; backdrop.setAttribute("aria-label","Fermer le menu"); backdrop.addEventListener("click",closeMenu); document.body.append(backdrop);
-  if (!matchMedia("(prefers-reduced-motion: reduce)").matches && backdrop.animate) backdrop.animate([{ opacity:0 }, { opacity:1 }], { duration:285, easing:"ease-out" });
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches && backdrop.animate) backdrop.animate([{ opacity:0 }, { opacity:1 }], { duration:250, easing:"cubic-bezier(0.23, 1, 0.32, 1)" });
   requestAnimationFrame(() => requestAnimationFrame(() => {
     if (sidebar.classList.contains("is-open")) $(".sidebar-close", sidebar)?.focus({ preventScroll:true });
   }));
@@ -4917,13 +4917,13 @@ function toggleAccordion(trigger) {
   if (opening) {
     panel.hidden = false;
     if (!matchMedia("(prefers-reduced-motion: reduce)").matches && panel.animate) {
-      const animation = panel.animate([{ opacity:0, transform:"translate3d(0,-4px,0)" }, { opacity:1, transform:"translate3d(0,0,0)" }], { duration:302, easing:"cubic-bezier(.18,.72,.23,1)" });
+      const animation = panel.animate([{ opacity:0, transform:"translate3d(0,-4px,0)" }, { opacity:1, transform:"translate3d(0,0,0)" }], { duration:220, easing:"cubic-bezier(0.23, 1, 0.32, 1)" });
       accordionAnimations.set(panel,animation);
     }
     return;
   }
   if (matchMedia("(prefers-reduced-motion: reduce)").matches || !panel.animate) { panel.hidden = true; return; }
-  const animation = panel.animate([{ opacity:1, transform:"translate3d(0,0,0)" }, { opacity:0, transform:"translate3d(0,-3px,0)" }], { duration:230, easing:"ease-in" });
+  const animation = panel.animate([{ opacity:1, transform:"translate3d(0,0,0)" }, { opacity:0, transform:"translate3d(0,-3px,0)" }], { duration:170, easing:"cubic-bezier(0.23, 1, 0.32, 1)" });
   accordionAnimations.set(panel,animation);
   animation.onfinish = () => { if (trigger.getAttribute("aria-expanded") !== "true") panel.hidden = true; };
 }
@@ -6108,7 +6108,7 @@ document.addEventListener("click", event => {
     document.documentElement.dataset.theme = next;
     if (!writeStoredValue(STORE.theme,next)) showToast("Le thème ne peut pas être mémorisé sur ce fichier local.");
     const toggle = $(".theme-toggle"); if (toggle) toggle.innerHTML = icon(next === "dark" ? "sun" : "moon");
-    $("meta[name='theme-color']")?.setAttribute("content", next === "dark" ? "#0b1420" : "#f3f7f7");
+    $("meta[name='theme-color']").forEach(m => m.setAttribute("content", next === "dark" ? "#090e17" : "#f8fafc"));
   }
   if (action === "favorite") { event.stopPropagation(); toggleFavorite(actionEl.dataset.id); }
   if (action === "open-establishment") detailModal("establishment",ESTABLISHMENTS.find(item => item.id === actionEl.dataset.id));
@@ -6482,7 +6482,7 @@ document.addEventListener("keydown", event => {
   if (event.key === "Escape" && document.body.classList.contains("map-expanded")) { setMapExpanded(false); return; }
   if (event.key === "Escape" && peerMultiSelect.isOpen) { peerMultiSelect.close(); return; }
   if (event.key === "Escape" && sidebar.classList.contains("is-open")) { closeMenu(); return; }
-  if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") { event.preventDefault(); openSearch(); }
+  if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") { event.preventDefault(); openSearch({ immediate: true }); }
   const cmdPalette = $("#global-results")?.closest(".cmd-palette");
   if (cmdPalette) {
     const items = $$(".cmd-item", cmdPalette);
@@ -6962,7 +6962,8 @@ function initTheme() {
   const theme = readStoredValue(STORE.theme);
   if (theme === "light" || theme === "dark") document.documentElement.dataset.theme=theme;
   const toggle = $(".theme-toggle"); if (toggle) toggle.innerHTML = icon(document.documentElement.dataset.theme === "dark" ? "sun" : "moon");
-  $("meta[name='theme-color']")?.setAttribute("content", document.documentElement.dataset.theme === "dark" ? "#0b1420" : "#f3f7f7");
+  const activeColor = document.documentElement.dataset.theme === "dark" ? "#090e17" : "#f8fafc";
+  $("meta[name='theme-color']").forEach(m => m.setAttribute("content", activeColor));
 }
 function initPlatformHints() {
   const shortcut = $("#search-shortcut");

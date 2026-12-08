@@ -2,8 +2,10 @@
 <html lang="fr" data-theme="dark">
   <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <meta name="theme-color" content="#0b1420">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+    <meta name="theme-color" id="theme-color-meta" content="#090e17">
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f8fafc">
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#090e17">
     <meta name="description" content="Mosaïque Santé : repères pratiques pour piloter un établissement sanitaire ou médico-social en France.">
     <meta name="color-scheme" content="dark light">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -31,7 +33,7 @@
       window.MOSAQUE_STRIPE_CHECKOUT_URL = "";
     </script>
     <title>Mosaïque Santé — Executive Health & Care Management</title>
-    <link rel="stylesheet" href="./app.css?v=20261206-rex-menu-v1">
+    <link rel="stylesheet" href="./app.css?v=20261208-emil-mobile-v1">
   </head>
   <body>
     <svg class="glass-filter-defs" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
@@ -189,8 +191,8 @@
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
     <noscript><div class="noscript-card">Cette boîte à outils interactive nécessite JavaScript dans le navigateur.</div></noscript>
     <script type="module" src="./firebase-init.js?v=20261122-highend"></script>
-    <script defer src="./data.js?v=20261206-rex-menu-v1"></script>
+    <script defer src="./data.js?v=20261208-emil-mobile-v1"></script>
     <script defer src="./flashcards.js?v=20261122-highend"></script>
-    <script defer src="./app.js?v=20261206-rex-menu-v1"></script>
+    <script defer src="./app.js?v=20261208-emil-mobile-v1"></script>
   </body>
 </html>

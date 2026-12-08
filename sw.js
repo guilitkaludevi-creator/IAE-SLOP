@@ -1,10 +1,10 @@
-const CACHE = "mosaique-sante-v2026-12-06-rex-menu-v1";
+const CACHE = "mosaique-sante-v2026-12-08-emil-mobile-v1";
 const CORE = [
   "./",
   "./index.html",
-  "./app.css?v=20261206-rex-menu-v1",
-  "./app.js?v=20261206-rex-menu-v1",
-  "./data.js?v=20261206-rex-menu-v1",
+  "./app.css?v=20261208-emil-mobile-v1",
+  "./app.js?v=20261208-emil-mobile-v1",
+  "./data.js?v=20261208-emil-mobile-v1",
   "./flashcards.js?v=20261122-highend",
   "./firebase-init.js?v=20261122-highend",
   "./manifest.webmanifest",
