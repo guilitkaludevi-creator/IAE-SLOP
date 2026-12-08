@@ -1,8 +1,8 @@
-const CACHE = "mosaique-sante-v2026-12-08-emil-mobile-v2";
+const CACHE = "mosaique-sante-v2026-12-08-pages-scroll";
 const CORE = [
   "./",
   "./index.html",
-  "./app.css?v=20261208-emil-mobile-v2",
+  "./app.css?v=20261208-pages-scroll",
   "./app.js?v=20261208-emil-mobile-v2",
   "./data.js?v=20261208-emil-mobile-v2",
   "./flashcards.js?v=20261122-highend",
