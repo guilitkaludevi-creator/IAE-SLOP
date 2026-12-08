@@ -122,7 +122,7 @@
     background: var(--bg);
     color: var(--text);
     font: 16px/1.5 var(--font);
-    overflow-x: hidden;
+    overflow-x: clip;
     overscroll-behavior: none;
   }
 
@@ -867,6 +867,7 @@
     font-size: 9px;
   }
 
+  html:has(body.menu-open),
   body.menu-open {
     overflow: hidden;
     overscroll-behavior: none;
