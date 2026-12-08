@@ -5934,7 +5934,7 @@ document.addEventListener("click", event => {
   if (action === "set-post-type") {
     const type = actionEl.dataset.type;
     state.timelineComposeType = type;
-    $("[data-action='set-post-type']").forEach(btn => {
+    $$("[data-action='set-post-type']").forEach(btn => {
       btn.classList.toggle("is-selected", btn.dataset.type === type);
     });
     const jobFields = $("#post-job-fields");
@@ -6108,7 +6108,7 @@ document.addEventListener("click", event => {
     document.documentElement.dataset.theme = next;
     if (!writeStoredValue(STORE.theme,next)) showToast("Le thème ne peut pas être mémorisé sur ce fichier local.");
     const toggle = $(".theme-toggle"); if (toggle) toggle.innerHTML = icon(next === "dark" ? "sun" : "moon");
-    $("meta[name='theme-color']").forEach(m => m.setAttribute("content", next === "dark" ? "#090e17" : "#f8fafc"));
+    $$("meta[name='theme-color']").forEach(m => m.setAttribute("content", next === "dark" ? "#090e17" : "#f8fafc"));
   }
   if (action === "favorite") { event.stopPropagation(); toggleFavorite(actionEl.dataset.id); }
   if (action === "open-establishment") detailModal("establishment",ESTABLISHMENTS.find(item => item.id === actionEl.dataset.id));
@@ -6963,7 +6963,7 @@ function initTheme() {
   if (theme === "light" || theme === "dark") document.documentElement.dataset.theme=theme;
   const toggle = $(".theme-toggle"); if (toggle) toggle.innerHTML = icon(document.documentElement.dataset.theme === "dark" ? "sun" : "moon");
   const activeColor = document.documentElement.dataset.theme === "dark" ? "#090e17" : "#f8fafc";
-  $("meta[name='theme-color']").forEach(m => m.setAttribute("content", activeColor));
+  $$("meta[name='theme-color']").forEach(m => m.setAttribute("content", activeColor));
 }
 function initPlatformHints() {
   const shortcut = $("#search-shortcut");
