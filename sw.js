@@ -1,8 +1,9 @@
-const CACHE = "mosaique-sante-v2026-12-08-scroll-fix";
+const CACHE = "mosaique-sante-v2026-12-25-liquid-glass";
 const CORE = [
   "./",
   "./index.html",
   "./app.css?v=20261208-scroll-fix",
+  "./apple-liquid-polish.css?v=20261225-liquid-glass",
   "./app.js?v=20261208-emil-mobile-v2",
   "./home-motion.js?v=20261208-home-motion",
   "./data.js?v=20261208-emil-mobile-v2",

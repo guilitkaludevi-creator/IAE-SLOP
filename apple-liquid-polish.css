@@ -1,0 +1,932 @@
+/* ==========================================================================
+   Mosaïque Santé — Apple Liquid Glass + Bento V45 + Perfected Motion Layer
+   Refinement stylesheet loaded right after app.css.
+   Preserves all DOM IDs, JS behaviors, cascade layers, and desktop scrolling.
+   ========================================================================== */
+
+:root {
+  /* Motion curves (Apple + Emil design engineering) */
+  --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-sheet: cubic-bezier(0.32, 0.72, 0, 1);
+
+  /* True Apple Liquid Glass tokens — Dark mode */
+  --liquid-blur: blur(26px) saturate(185%);
+  --liquid-blur-heavy: blur(30px) saturate(195%);
+  --liquid-surface: rgba(15, 23, 40, 0.62);
+  --liquid-surface-elevated: rgba(19, 29, 49, 0.78);
+  --liquid-surface-chrome: rgba(12, 19, 34, 0.68);
+  --liquid-surface-card: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.075) 0%,
+    rgba(255, 255, 255, 0.025) 48%,
+    rgba(15, 23, 42, 0.14) 100%
+  );
+  --liquid-border: rgba(255, 255, 255, 0.13);
+  --liquid-border-strong: rgba(255, 255, 255, 0.2);
+  --liquid-specular:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.24),
+    inset 0 0 0 0.5px rgba(255, 255, 255, 0.07);
+  --liquid-specular-soft:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.16),
+    inset 0 0 0 0.5px rgba(255, 255, 255, 0.05);
+  --liquid-shadow:
+    0 24px 60px -16px rgba(0, 0, 0, 0.52),
+    0 8px 20px -8px rgba(0, 0, 0, 0.34);
+  --liquid-shadow-soft:
+    0 14px 36px -12px rgba(0, 0, 0, 0.4),
+    0 4px 12px -4px rgba(0, 0, 0, 0.24);
+  --liquid-shadow-dock:
+    0 20px 56px -10px rgba(0, 0, 0, 0.62),
+    0 4px 16px -4px rgba(0, 0, 0, 0.36);
+
+  /* Continuous Apple radius scale */
+  --liquid-radius-dock: 26px;
+  --liquid-radius-sheet: 28px;
+  --liquid-radius-card: 22px;
+  --liquid-radius-pill: 16px;
+}
+
+html[data-theme="light"] {
+  --liquid-surface: rgba(255, 255, 255, 0.68);
+  --liquid-surface-elevated: rgba(255, 255, 255, 0.86);
+  --liquid-surface-chrome: rgba(248, 250, 252, 0.72);
+  --liquid-surface-card: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(248, 250, 252, 0.78) 55%,
+    rgba(241, 245, 249, 0.74) 100%
+  );
+  --liquid-border: rgba(15, 23, 42, 0.09);
+  --liquid-border-strong: rgba(15, 23, 42, 0.14);
+  --liquid-specular:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.95),
+    inset 0 0 0 0.5px rgba(255, 255, 255, 0.7);
+  --liquid-specular-soft:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.88),
+    inset 0 0 0 0.5px rgba(15, 23, 42, 0.03);
+  --liquid-shadow:
+    0 24px 56px -16px rgba(15, 23, 42, 0.16),
+    0 8px 20px -8px rgba(15, 23, 42, 0.08);
+  --liquid-shadow-soft:
+    0 12px 30px -10px rgba(15, 23, 42, 0.1),
+    0 3px 10px -4px rgba(15, 23, 42, 0.05);
+  --liquid-shadow-dock:
+    0 20px 52px -12px rgba(15, 23, 42, 0.2),
+    0 4px 16px -4px rgba(15, 23, 42, 0.08);
+}
+
+/* --------------------------------------------------------------------------
+   1. Mobile-Native & Scrolling Safety Baseline
+   -------------------------------------------------------------------------- */
+html {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  overscroll-behavior: none;
+  overflow-x: clip;
+  overflow-y: auto;
+}
+
+body {
+  min-height: 100dvh;
+  overflow-x: clip;
+  overscroll-behavior: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Keep desktop scroll completely unrestricted unless mobile drawer is open */
+@media (min-width: 901px) {
+  html,
+  body {
+    overflow-y: auto;
+  }
+}
+
+.app-shell {
+  min-height: 100dvh;
+}
+
+.sidebar-scroll,
+.app-dialog,
+.notif-popover,
+.pills,
+.rh-tabs,
+.flash-decks,
+.cmd-filters {
+  overscroll-behavior: contain;
+}
+
+/* Prevent iOS auto-zoom while preserving desktop typography */
+@media (max-width: 900px), (pointer: coarse) {
+  input,
+  textarea,
+  select,
+  .form-control,
+  .apple-search-input,
+  .cmd-input,
+  .multiselect-search input {
+    font-size: max(16px, 1rem);
+  }
+}
+
+/* Selection restricted strictly to chrome & controls, never body copy */
+button,
+[role="tab"],
+.nav-link,
+.bottom-link,
+.pill,
+.campus-chip,
+.search-trigger,
+.icon-button,
+.avatar-button,
+.dashboard-stat-widget,
+.flash-deck-tab,
+.flash-flip-btn,
+.quick-tile {
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+/* --------------------------------------------------------------------------
+   2. Typography & Tabular Numerals (SF Pro / Executive Hierarchy)
+   -------------------------------------------------------------------------- */
+h1,
+h2,
+h3,
+.onboarding-head h2,
+.page-head h1,
+.hero h1 {
+  letter-spacing: -0.028em;
+}
+
+.stat-widget-value,
+.stat strong,
+.metric-strip output,
+.metric-tile output,
+.nav-count,
+.notif-badge,
+.flash-count,
+.flash-num,
+.flash-deck-tab-count,
+.result-pagination,
+[data-count] {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+}
+
+/* --------------------------------------------------------------------------
+   3. True Apple Liquid Glass — Chrome (Sidebar, Topbar, Floating Mobile Dock)
+   -------------------------------------------------------------------------- */
+.sidebar {
+  background: var(--liquid-surface-chrome);
+  border: 1px solid var(--liquid-border);
+  border-radius: 0 24px 24px 0;
+  box-shadow: var(--liquid-shadow), var(--liquid-specular);
+  backdrop-filter: var(--liquid-blur);
+  -webkit-backdrop-filter: var(--liquid-blur);
+  padding-top: max(22px, env(safe-area-inset-top));
+  padding-bottom: max(18px, env(safe-area-inset-bottom));
+}
+
+html[data-theme="light"] .sidebar {
+  background: rgba(255, 255, 255, 0.72);
+  border-color: var(--liquid-border);
+  box-shadow: var(--liquid-shadow), var(--liquid-specular);
+}
+
+.sidebar .nav-link {
+  border-radius: 14px;
+  transition:
+    transform 180ms var(--ease-apple),
+    background-color 220ms var(--ease-apple),
+    color 200ms var(--ease-apple),
+    box-shadow 220ms var(--ease-apple);
+}
+
+.sidebar .nav-link.is-active {
+  background: linear-gradient(135deg, rgba(45, 212, 191, 0.19), rgba(56, 189, 248, 0.1));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 0 0 1px rgba(45, 212, 191, 0.24),
+    0 6px 18px -8px rgba(13, 148, 136, 0.35);
+}
+
+html[data-theme="light"] .sidebar .nav-link.is-active {
+  background: linear-gradient(135deg, rgba(13, 148, 136, 0.14), rgba(2, 132, 199, 0.08));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 0 0 1px rgba(13, 148, 136, 0.22),
+    0 6px 16px -8px rgba(13, 148, 136, 0.22);
+}
+
+.sidebar-note {
+  background: var(--liquid-surface-card);
+  border: 1px solid var(--liquid-border);
+  border-radius: 18px;
+  box-shadow: var(--liquid-specular-soft);
+}
+
+.topbar {
+  background: var(--liquid-surface-chrome);
+  border-bottom: 1px solid var(--liquid-border);
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.04), 0 8px 28px -18px rgba(0, 0, 0, 0.45);
+  backdrop-filter: var(--liquid-blur);
+  -webkit-backdrop-filter: var(--liquid-blur);
+}
+
+html[data-theme="light"] .topbar {
+  background: rgba(248, 250, 252, 0.78);
+  border-bottom-color: var(--liquid-border);
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.8), 0 8px 24px -18px rgba(15, 23, 42, 0.14);
+}
+
+.search-trigger,
+.campus-chip,
+.icon-button,
+.avatar-button {
+  box-shadow: var(--liquid-specular-soft);
+  transition:
+    transform 160ms var(--ease-apple),
+    background-color 200ms var(--ease-apple),
+    border-color 200ms var(--ease-apple),
+    box-shadow 220ms var(--ease-apple);
+}
+
+/* Mobile Floating Liquid Glass Dock */
+@media (max-width: 900px) {
+  .topbar {
+    padding-top: calc(10px + env(safe-area-inset-top));
+  }
+
+  .bottom-nav {
+    bottom: max(10px, env(safe-area-inset-bottom));
+    width: min(500px, calc(100% - 16px));
+    padding: 6px;
+    gap: 3px;
+    border-radius: var(--liquid-radius-dock);
+    border: 1px solid var(--liquid-border-strong);
+    background: rgba(11, 18, 32, 0.72);
+    box-shadow: var(--liquid-shadow-dock), var(--liquid-specular);
+    backdrop-filter: var(--liquid-blur-heavy);
+    -webkit-backdrop-filter: var(--liquid-blur-heavy);
+  }
+
+  html[data-theme="light"] .bottom-nav {
+    background: rgba(255, 255, 255, 0.78);
+    border-color: rgba(15, 23, 42, 0.1);
+    box-shadow: var(--liquid-shadow-dock), var(--liquid-specular);
+  }
+
+  .bottom-link {
+    border-radius: 18px;
+    min-height: 52px;
+    transition:
+      transform 160ms var(--ease-apple),
+      background-color 240ms var(--ease-apple),
+      color 200ms var(--ease-apple),
+      box-shadow 240ms var(--ease-apple);
+  }
+
+  .bottom-link.is-active {
+    color: var(--mint);
+    background: linear-gradient(180deg, rgba(45, 212, 191, 0.2), rgba(45, 212, 191, 0.1));
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.22),
+      inset 0 0 0 1px rgba(45, 212, 191, 0.26),
+      0 6px 18px -8px rgba(45, 212, 191, 0.42);
+  }
+
+  html[data-theme="light"] .bottom-link.is-active {
+    background: linear-gradient(180deg, rgba(13, 148, 136, 0.16), rgba(13, 148, 136, 0.08));
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.92),
+      inset 0 0 0 1px rgba(13, 148, 136, 0.22),
+      0 4px 12px -6px rgba(13, 148, 136, 0.28);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   4. Liquid Glass Surfaces — Cards, Bento KPIs (Admin V45), Flashcards
+   -------------------------------------------------------------------------- */
+.glass-panel,
+.onboarding-banner,
+.content-card,
+.apple-card,
+.software-card,
+.convention-card,
+.quick-tile,
+.peer-card,
+.timeline-post,
+.glossary-card,
+.flash-card,
+.flash-teaser-card,
+.metric-tile {
+  border-radius: var(--liquid-radius-card);
+  border-color: var(--liquid-border);
+  box-shadow: var(--liquid-shadow-soft), var(--liquid-specular-soft);
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+}
+
+.glass-panel,
+.onboarding-banner {
+  background: var(--liquid-surface-card);
+}
+
+.onboarding-card {
+  border-radius: 18px;
+  border-color: var(--liquid-border);
+  background: rgba(255, 255, 255, 0.035);
+  box-shadow: var(--liquid-specular-soft);
+}
+
+html[data-theme="light"] .onboarding-card {
+  background: rgba(255, 255, 255, 0.72);
+}
+
+/* Bento KPI Widgets — subtle tinted ambient glow matching Admin Dashboard V45 */
+.dashboard-stat-widget {
+  border-radius: var(--liquid-radius-card);
+  border: 1px solid var(--liquid-border);
+  background: var(--liquid-surface-card);
+  box-shadow: var(--liquid-shadow-soft), var(--liquid-specular);
+  backdrop-filter: blur(24px) saturate(175%);
+  -webkit-backdrop-filter: blur(24px) saturate(175%);
+  overflow: hidden;
+  transition:
+    transform 240ms var(--ease-apple),
+    border-color 240ms var(--ease-apple),
+    box-shadow 260ms var(--ease-apple),
+    background-color 220ms var(--ease-apple);
+}
+
+.dashboard-stat-widget::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.72;
+  background: radial-gradient(240px circle at 100% 0%, rgba(45, 212, 191, 0.14), transparent 68%);
+}
+
+.dashboard-stat-widget:has(.stat-widget-icon.sky)::before {
+  background: radial-gradient(240px circle at 100% 0%, rgba(56, 189, 248, 0.15), transparent 68%);
+}
+
+.dashboard-stat-widget:has(.stat-widget-icon.gold)::before {
+  background: radial-gradient(240px circle at 100% 0%, rgba(251, 191, 36, 0.14), transparent 68%);
+}
+
+.dashboard-stat-widget:has(.stat-widget-icon.lavender)::before {
+  background: radial-gradient(240px circle at 100% 0%, rgba(167, 139, 250, 0.16), transparent 68%);
+}
+
+.dashboard-stat-widget:has(.stat-widget-icon.coral)::before {
+  background: radial-gradient(240px circle at 100% 0%, rgba(251, 113, 133, 0.15), transparent 68%);
+}
+
+.dashboard-stat-widget > * {
+  position: relative;
+  z-index: 1;
+}
+
+.dashboard-stat-widget .stat-widget-value {
+  font-size: clamp(28px, 3vw, 36px);
+  font-weight: 760;
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.dashboard-stat-widget .stat-widget-badge {
+  border-radius: 999px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+.metric-strip {
+  border-radius: 20px;
+  border-color: var(--liquid-border);
+  box-shadow: var(--liquid-shadow-soft), var(--liquid-specular-soft);
+}
+
+/* Flashcards tactile polish */
+.flash-card {
+  background: var(--liquid-surface-card);
+  border: 1px solid var(--liquid-border-strong);
+  box-shadow: var(--liquid-shadow-soft), var(--liquid-specular);
+  transition:
+    transform 260ms var(--ease-apple),
+    border-color 240ms var(--ease-apple),
+    box-shadow 260ms var(--ease-apple);
+}
+
+.flash-deck-tab {
+  border-radius: 14px;
+  transition:
+    transform 160ms var(--ease-apple),
+    background-color 220ms var(--ease-apple),
+    border-color 220ms var(--ease-apple),
+    color 200ms var(--ease-apple);
+}
+
+/* --------------------------------------------------------------------------
+   5. Control Center / AirPods-Style Popovers, Toasts & Sheets
+   -------------------------------------------------------------------------- */
+.app-dialog {
+  border: 1px solid var(--liquid-border-strong);
+  border-radius: var(--liquid-radius-sheet);
+  background: var(--liquid-surface-elevated);
+  box-shadow: var(--liquid-shadow), var(--liquid-specular);
+  backdrop-filter: var(--liquid-blur-heavy);
+  -webkit-backdrop-filter: var(--liquid-blur-heavy);
+}
+
+.app-dialog[open] {
+  animation: apple-modal-in 420ms var(--ease-apple) backwards;
+}
+
+.app-dialog::backdrop {
+  background: rgba(3, 8, 16, 0.56);
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+}
+
+.app-dialog[open]::backdrop {
+  animation: apple-backdrop-in 320ms var(--ease-apple) backwards;
+}
+
+.dialog-head {
+  background: transparent;
+}
+
+@media (max-width: 900px) {
+  .app-dialog {
+    border-radius: var(--liquid-radius-sheet) var(--liquid-radius-sheet) 0 0;
+    border-bottom: 0;
+    padding-bottom: max(14px, env(safe-area-inset-bottom));
+  }
+
+  .app-dialog[open] {
+    animation: apple-sheet-in 460ms var(--ease-sheet) backwards;
+  }
+}
+
+.notif-popover {
+  border-radius: 22px;
+  border: 1px solid var(--liquid-border-strong);
+  background: var(--liquid-surface-elevated);
+  box-shadow: var(--liquid-shadow), var(--liquid-specular);
+  backdrop-filter: var(--liquid-blur-heavy);
+  -webkit-backdrop-filter: var(--liquid-blur-heavy);
+  transform-origin: top right;
+}
+
+.notif-popover:not([hidden]) {
+  animation: apple-popover-in 340ms var(--ease-apple) backwards;
+}
+
+/* Spotlight-grade Executive Search Command Palette (matches app.js markup) */
+.cmd-palette {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cmd-header {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cmd-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px 6px 14px;
+  border-radius: 16px;
+  border: 1px solid var(--liquid-border-strong);
+  background: rgba(255, 255, 255, 0.055);
+  box-shadow: var(--liquid-specular-soft);
+  transition: border-color 200ms var(--ease-apple), box-shadow 200ms var(--ease-apple);
+}
+
+html[data-theme="light"] .cmd-input-wrap {
+  background: rgba(15, 23, 42, 0.035);
+}
+
+.cmd-input-wrap:focus-within {
+  border-color: rgba(45, 212, 191, 0.55);
+  box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.16), var(--liquid-specular-soft);
+}
+
+.cmd-input-wrap .cmd-search-icon {
+  position: static;
+  transform: none;
+  flex: 0 0 auto;
+  display: inline-flex;
+  color: var(--mint);
+  pointer-events: none;
+}
+
+.cmd-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.cmd-input::placeholder {
+  color: var(--muted);
+}
+
+.cmd-shortcut {
+  flex: 0 0 auto;
+  padding: 4px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--liquid-border);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+html[data-theme="light"] .cmd-shortcut {
+  background: rgba(15, 23, 42, 0.05);
+}
+
+.cmd-filters {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 7px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+}
+
+.cmd-filters::-webkit-scrollbar {
+  display: none;
+}
+
+.cmd-results {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: min(52dvh, 420px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-right: 2px;
+}
+
+.cmd-group-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--muted);
+  padding: 4px 4px 2px;
+}
+
+.cmd-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  border: 1px solid var(--liquid-border);
+  background: rgba(255, 255, 255, 0.035);
+  color: var(--text);
+  text-align: left;
+  transition:
+    transform 160ms var(--ease-apple),
+    background-color 180ms var(--ease-apple),
+    border-color 180ms var(--ease-apple);
+}
+
+html[data-theme="light"] .cmd-item {
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.cmd-item.is-selected {
+  background: rgba(45, 212, 191, 0.11);
+  border-color: rgba(45, 212, 191, 0.32);
+}
+
+.cmd-item-body {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cmd-item-title {
+  font-size: 14px;
+  font-weight: 660;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cmd-item-sub {
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cmd-item-badge {
+  flex: 0 0 auto;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--liquid-border);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-soft);
+  font-size: 11px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+html[data-theme="light"] .cmd-item-badge {
+  background: rgba(15, 23, 42, 0.05);
+}
+
+.cmd-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--liquid-border);
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.cmd-footer-hints {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.cmd-footer-brand {
+  font-size: 11px;
+  font-weight: 650;
+  color: var(--faint);
+}
+
+.toast {
+  border-radius: 999px;
+  border: 1px solid var(--liquid-border-strong);
+  background: var(--liquid-surface-elevated);
+  box-shadow: var(--liquid-shadow-soft), var(--liquid-specular);
+  backdrop-filter: var(--liquid-blur-heavy);
+  -webkit-backdrop-filter: var(--liquid-blur-heavy);
+}
+
+/* --------------------------------------------------------------------------
+   6. Fluid Apple Motion — Page Transitions & Staggered Reveals
+   -------------------------------------------------------------------------- */
+@keyframes apple-page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+@keyframes apple-card-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes apple-modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+@keyframes apple-sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes apple-popover-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.96);
+    filter: blur(3px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+@keyframes apple-backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Fill-mode `backwards` clears transform/filter completely once finished,
+   preserving native fixed positioning and desktop scroll behavior. */
+#page-stage > .page {
+  animation: apple-page-enter 440ms var(--ease-apple) backwards;
+}
+
+.page-home .dashboard-stat-widget,
+.page-home .onboarding-card,
+.page-flashcards .flash-card {
+  animation: apple-card-rise 420ms var(--ease-apple) backwards;
+}
+
+.page-home .dashboard-stat-widget:nth-child(1),
+.page-home .onboarding-card:nth-child(1),
+.page-flashcards .flash-card:nth-child(1) { animation-delay: 45ms; }
+
+.page-home .dashboard-stat-widget:nth-child(2),
+.page-home .onboarding-card:nth-child(2),
+.page-flashcards .flash-card:nth-child(2) { animation-delay: 95ms; }
+
+.page-home .dashboard-stat-widget:nth-child(3),
+.page-home .onboarding-card:nth-child(3),
+.page-flashcards .flash-card:nth-child(3) { animation-delay: 145ms; }
+
+.page-home .dashboard-stat-widget:nth-child(4),
+.page-flashcards .flash-card:nth-child(4) { animation-delay: 195ms; }
+
+.page-flashcards .flash-card:nth-child(5) { animation-delay: 245ms; }
+.page-flashcards .flash-card:nth-child(6) { animation-delay: 295ms; }
+
+/* Instant tactile press feedback */
+.button:active,
+.icon-button:active,
+.campus-chip:active,
+.search-trigger:active,
+.avatar-button:active,
+.pill:active,
+.community-tab:active,
+.nav-link:active,
+.bottom-link:active,
+.rh-tab:active,
+.page-theme-tab:active,
+.cmd-filter-pill:active,
+.glossary-cat-btn:active,
+.glossary-letter-btn:active,
+.timeline-rsvp-btn:active,
+.flash-deck-tab:active,
+.flash-flip-btn:active,
+.dashboard-stat-widget:active,
+.quick-tile:active,
+.notif-item:active {
+  transform: scale(0.97);
+  transition: transform 120ms ease-out;
+}
+
+/* Strictly gate ALL hover polish to fine pointer devices */
+@media (hover: hover) and (pointer: fine) {
+  .dashboard-stat-widget:hover {
+    transform: translateY(-3px) scale(1.008);
+    border-color: var(--liquid-border-strong);
+    box-shadow: var(--liquid-shadow), var(--liquid-specular);
+  }
+
+  .flash-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(45, 212, 191, 0.34);
+    box-shadow: var(--liquid-shadow), var(--liquid-specular);
+  }
+
+  .search-trigger:hover,
+  .icon-button:hover,
+  .avatar-button:hover {
+    border-color: var(--liquid-border-strong);
+    background: var(--surface-hover);
+  }
+
+  .cmd-item:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: var(--liquid-border-strong);
+  }
+
+  html[data-theme="light"] .cmd-item:hover {
+    background: rgba(255, 255, 255, 0.94);
+  }
+
+  .sidebar .nav-link:not(.is-active):hover {
+    background: rgba(255, 255, 255, 0.06);
+  }
+
+  html[data-theme="light"] .sidebar .nav-link:not(.is-active):hover {
+    background: rgba(15, 23, 42, 0.045);
+  }
+}
+
+/* Clean keyboard focus ring */
+:where(button, a, [tabindex="0"], input, select, textarea):focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--mint) 82%, white);
+  outline-offset: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   7. Accessibility: Reduced Motion & Reduced Transparency
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  #page-stage > .page,
+  .page-home .dashboard-stat-widget,
+  .page-home .onboarding-card,
+  .page-flashcards .flash-card,
+  .app-dialog[open],
+  .app-dialog[open]::backdrop,
+  .notif-popover:not([hidden]) {
+    animation: apple-fade-only 200ms ease-out backwards !important;
+    animation-delay: 0ms !important;
+  }
+
+  @keyframes apple-fade-only {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .button:active,
+  .icon-button:active,
+  .dashboard-stat-widget:active,
+  .bottom-link:active,
+  .nav-link:active {
+    transform: none !important;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .sidebar,
+  .topbar,
+  .bottom-nav,
+  .glass-panel,
+  .onboarding-banner,
+  .dashboard-stat-widget,
+  .content-card,
+  .apple-card,
+  .software-card,
+  .convention-card,
+  .quick-tile,
+  .peer-card,
+  .timeline-post,
+  .glossary-card,
+  .flash-card,
+  .flash-teaser-card,
+  .app-dialog,
+  .notif-popover,
+  .toast,
+  .micro-ad {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: var(--bg-elevated) !important;
+    border-color: var(--stroke-strong) !important;
+  }
+
+  .app-dialog::backdrop {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: rgba(3, 8, 16, 0.82) !important;
+  }
+}
