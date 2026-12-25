@@ -83,23 +83,14 @@ html {
   -webkit-text-size-adjust: 100%;
   overscroll-behavior: none;
   overflow-x: clip;
-  overflow-y: auto;
 }
 
 body {
   min-height: 100dvh;
   overflow-x: clip;
-  overscroll-behavior: none;
+  overflow-y: visible;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-}
-
-/* Keep desktop scroll completely unrestricted unless mobile drawer is open */
-@media (min-width: 901px) {
-  html,
-  body {
-    overflow-y: auto;
-  }
 }
 
 .app-shell {
