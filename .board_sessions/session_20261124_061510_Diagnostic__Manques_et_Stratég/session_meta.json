@@ -1,0 +1,22 @@
+{
+  "session_id": "session_20261124_061510_Diagnostic__Manques_et_Stratég",
+  "created_at": "2026-11-24T06:15:10.203161",
+  "mode": "full",
+  "subject": "Diagnostic, Manques et Stratégie de Monétisation Maximale Mosaïque Santé",
+  "status": "initialized",
+  "selected_agents": [
+    "ceo",
+    "moneymaker",
+    "commonsense",
+    "foresight",
+    "cmo",
+    "devil",
+    "cto"
+  ],
+  "notes": "",
+  "artifacts": {
+    "brief": "C:\\Users\\g.kalusevi\\Desktop\\A_DEPLOYER_SUR_GITHUB_MOSAIQUE\\.board_sessions\\session_20261124_061510_Diagnostic__Manques_et_Stratég\\brief.json",
+    "responses": "C:\\Users\\g.kalusevi\\Desktop\\A_DEPLOYER_SUR_GITHUB_MOSAIQUE\\.board_sessions\\session_20261124_061510_Diagnostic__Manques_et_Stratég\\responses.json",
+    "synthesis": "C:\\Users\\g.kalusevi\\Desktop\\A_DEPLOYER_SUR_GITHUB_MOSAIQUE\\.board_sessions\\session_20261124_061510_Diagnostic__Manques_et_Stratég\\synthesis.md"
+  }
+}
