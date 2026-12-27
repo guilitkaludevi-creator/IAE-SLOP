@@ -8,6 +8,8 @@
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#090e17">
     <meta name="description" content="Mosaïque Santé : repères pratiques pour piloter un établissement sanitaire ou médico-social en France.">
     <meta name="color-scheme" content="dark light">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.gstatic.com https://apis.google.com https://cdn.jsdelivr.net https://guilitkaludevi-creator.github.io; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://guilitkaludevi-creator.github.io; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://*.googleusercontent.com; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://us-central1-iae-slop-3f7be.cloudfunctions.net https://guilitkaludevi-creator.github.io https://www.data.gouv.fr https://base-donnees-publique.medicaments.gouv.fr; frame-src 'self' https://*.firebaseapp.com https://accounts.google.com; object-src 'none'; base-uri 'self';" />
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Mosaïque Santé">
@@ -35,6 +37,7 @@
     <title>Mosaïque Santé — Executive Health & Care Management</title>
     <link rel="stylesheet" href="./app.css?v=20261208-scroll-fix">
     <link rel="stylesheet" href="./apple-liquid-polish.css?v=20261225-scroll-fix-2">
+    <link rel="stylesheet" href="https://guilitkaludevi-creator.github.io/bdpm-open-api/client/glassy-sidebar.css">
   </head>
   <body>
     <svg class="glass-filter-defs" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
@@ -196,5 +199,26 @@
     <script defer src="./flashcards.js?v=20261122-highend"></script>
     <script defer src="./app.js?v=20261208-emil-mobile-v2"></script>
     <script defer src="./home-motion.js?v=20261208-home-motion"></script>
+    <script defer src="https://guilitkaludevi-creator.github.io/bdpm-open-api/client/app-resilience.js"></script>
+    <script defer src="https://guilitkaludevi-creator.github.io/bdpm-open-api/client/bdpm-client.js"></script>
+    <script defer src="https://guilitkaludevi-creator.github.io/bdpm-open-api/client/glassy-sidebar.js"></script>
+    <script>
+      window.addEventListener("DOMContentLoaded", function () {
+        if (!window.GlassySidebar) return;
+        window.GlassySidebar.init({
+          title: "Mosaïque Santé",
+          subtitle: "BDPM · Sécurisé",
+          initials: "MS",
+          enableBdpm: true,
+          items: [
+            { icon: "🏠", label: "Accueil", selector: '[data-nav="accueil"]', clickTarget: true },
+            { icon: "🏥", label: "Établissements", selector: '[data-nav="etablissements"]', clickTarget: true },
+            { icon: "💼", label: "Métiers", selector: '[data-nav="metiers"]', clickTarget: true },
+            { icon: "🛡️", label: "Sécurité & Qualité", selector: '[data-nav="secu"]', clickTarget: true },
+            { icon: "👥", label: "Réseau Alumni", selector: '[data-nav="reseau"]', clickTarget: true },
+          ],
+        });
+      });
+    </script>
   </body>
 </html>
