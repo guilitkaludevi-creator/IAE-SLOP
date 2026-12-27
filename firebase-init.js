@@ -93,18 +93,22 @@ try {
     console.warn("[Firebase Auth] Initialisation différée :", authErr.message);
   }
 
-  // 2. Initialisation d'Analytics (si supporté par le navigateur)
-  isSupported().then(supported => {
-    if (supported) {
-      analytics = getAnalytics(app);
-      window.firebaseAnalytics = analytics;
-      console.log("[Firebase Analytics] Actif (Mesure ID: " + firebaseConfig.measurementId + ")");
-    } else {
-      console.info("[Firebase Analytics] Non supporté dans cet environnement (mode local ou hors-ligne)");
-    }
-  }).catch(err => {
-    console.info("[Firebase Analytics] Indisponible temporairement :", err.message);
-  });
+  // 2. Analytics désactivé par défaut (conformité CNIL/RGPD : aucun traceur sans consentement explicite)
+  const analyticsConsentGranted = (() => {
+    try { return localStorage.getItem("mosaique_analytics_consent") === "granted"; }
+    catch { return false; }
+  })();
+  if (analyticsConsentGranted) {
+    isSupported().then(supported => {
+      if (supported) {
+        analytics = getAnalytics(app);
+        window.firebaseAnalytics = analytics;
+        console.log("[Firebase Analytics] Actif après consentement utilisateur");
+      }
+    }).catch(() => {});
+  } else {
+    console.info("[Firebase Analytics] Désactivé par défaut (consentement RGPD/CNIL requis)");
+  }
 } catch (error) {
   console.warn("[Firebase] Initialisation reportée (environnement hors-ligne ou CDN restreint) :", error.message);
 }
